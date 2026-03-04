@@ -1,0 +1,221 @@
+.dashboard {
+  display: grid;
+  grid-template-rows: 48px 1fr;
+  grid-template-columns: 1fr 280px;
+  grid-template-areas:
+    "hud hud"
+    "charts ticker";
+  width: 100%;
+  height: 100%;
+  gap: 1px;
+  background-color: #0f0f23;
+}
+
+/* When ticker is hidden, charts take full width */
+.dashboard.no-ticker {
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "hud"
+    "charts";
+}
+
+/* ---- HUD bar ---- */
+.hud {
+  grid-area: hud;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background-color: #16213e;
+  border-bottom: 1px solid #1a1a40;
+}
+
+/* ---- Toggle buttons ---- */
+.hud-toggles {
+  display: flex;
+  gap: 6px;
+}
+
+.toggle-btn {
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid #333;
+  border-radius: 3px;
+  background-color: #0f0f23;
+  color: #555;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.toggle-btn:hover {
+  border-color: #555;
+  color: #888;
+}
+
+.toggle-btn.active {
+  background-color: #1a3a5c;
+  border-color: #4488cc;
+  color: #4488cc;
+}
+
+.hud h1 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #e94560;
+}
+
+.hud-stats {
+  display: flex;
+  gap: 24px;
+  font-size: 13px;
+}
+
+.hud-stat {
+  display: flex;
+  gap: 6px;
+}
+
+.hud-stat .label {
+  color: #888;
+}
+
+.hud-stat .value {
+  color: #0f0;
+  font-weight: 600;
+}
+
+.hud-stat .value.warn {
+  color: #ff0;
+}
+
+.hud-stat .value.danger {
+  color: #f00;
+}
+
+/* ---- Charts area ---- */
+.charts {
+  grid-area: charts;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: #1a1a2e;
+  padding: 8px;
+  gap: 4px;
+}
+
+.chart-section {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.chart-section.candles {
+  flex: 3;
+  position: relative;
+}
+
+.vrvp-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.chart-section.volume {
+  flex: 1;
+}
+
+.chart-label {
+  font-size: 11px;
+  color: #555;
+  padding: 2px 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.chart-section svg {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Horizontal scroll — single transform on the group keeps both charts in sync */
+.chart-scroll {
+  transition: transform 100ms linear;
+}
+
+/* Vertical transitions only on individual elements */
+.chart-section.candles svg line {
+  transition: y1 100ms linear, y2 100ms linear;
+}
+
+.chart-section.candles svg rect {
+  transition: y 100ms linear, height 100ms linear, fill 100ms linear;
+}
+
+.chart-section.volume svg rect {
+  transition: y 100ms linear, height 100ms linear, fill 100ms linear;
+}
+
+/* ---- Ticker sidebar ---- */
+.ticker {
+  grid-area: ticker;
+  display: flex;
+  flex-direction: column;
+  background-color: #16213e;
+  border-left: 1px solid #1a1a40;
+  overflow: hidden;
+}
+
+.ticker-header {
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #1a1a40;
+}
+
+.ticker-list {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.ticker-list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 12px;
+  font-size: 11px;
+  border-bottom: 1px solid #0f0f23;
+}
+
+.ticker-list li.buy {
+  color: #00e676;
+}
+
+.ticker-list li.sell {
+  color: #ff5252;
+}
+
+.ticker-list li .trade-time {
+  color: #555;
+  min-width: 70px;
+}
+
+.ticker-list li .trade-price {
+  min-width: 80px;
+  text-align: right;
+}
+
+.ticker-list li .trade-vol {
+  min-width: 60px;
+  text-align: right;
+}

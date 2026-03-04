@@ -1,0 +1,11 @@
+{
+  "name": "dont-crash-backend",
+  "version": "1.0.0",
+  "description": "WebSocket server that streams binary trade data at escalating rates",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
